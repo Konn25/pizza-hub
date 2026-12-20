@@ -49,6 +49,14 @@
             <a href="{{ route('categories.edit', $category) }}" class="btn btn-warning">
                 Edit Category
             </a>
+            <button type="button" class="btn btn-danger" data-bs-toggle="modal"
+                data-bs-target="#deleteCategoryModal{{ $category->id }}">
+                Delete Category
+            </button>
+
+            @include('categories.partials.delete-modal', [
+                'category' => $category,
+            ])
 
         </div>
     </div>
