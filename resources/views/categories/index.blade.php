@@ -1,0 +1,64 @@
+@extends('layouts.app')
+
+@section('title', 'Categories | PizzaHub')
+
+@section('content')
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Categories Total: {{ $totalCategories }}</h1>
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-striped table-hover">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Created at</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @forelse($categories as $category)
+                            <tr>
+                                <td>{{ $category->id }}</td>
+
+                                <td>{{ $category->name }}</td>
+
+                                <td>
+                                    {{ $category->description ?? '-' }}
+                                </td>
+
+                                <td>
+                                    {{ $category->created_at?->format('Y-m-d H:i') }}
+                                </td>
+                            </tr>
+
+                        @empty
+
+                            <tr>
+                                <td colspan="4" class="text-center">
+                                    No categories found.
+                                </td>
+                            </tr>
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+@endsection
