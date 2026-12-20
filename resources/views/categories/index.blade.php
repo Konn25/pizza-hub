@@ -6,6 +6,10 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1>Categories Total: {{ $totalCategories }}</h1>
+
+        <a href="{{ route('categories.create') }}" class="btn btn-primary">
+            + Add Category
+        </a>
     </div>
 
     <div class="card shadow-sm">
