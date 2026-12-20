@@ -5,19 +5,39 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
-
+use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $categories = Category::orderBy('name', 'asc')->get();
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'per_page' => ['nullable', 'integer', 'in:10,25,50,100']
+        ]);
+
+        $perPage = (int) ($validated['per_page'] ?? 10);
+        $search = $validated['search'] ?? '';
+
+        $categories = Category::query()
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('name', 'ilike', '%' . $search . '%')
+                        ->orWhere('description', 'ilike', '%' . $search . '%');
+                });
+            })->orderBy('name')->paginate($perPage)->withQueryString();
+
         $totalCategories = Category::count();
 
-        return view('categories.index', ['categories' => $categories, 'totalCategories' => $totalCategories]);
+        return view('categories.index', compact(
+            'categories',
+            'search',
+            'totalCategories',
+            'perPage'
+        ));
     }
 
     /**

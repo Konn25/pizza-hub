@@ -12,6 +12,48 @@
         </a>
     </div>
 
+    <form action="{{ route('categories.index') }}" method="GET" class="mb-4">
+
+        <div class="row g-2">
+
+            <div class="col-md-6">
+
+                <input type="search" name="search" class="form-control @error('search') is-invalid @enderror"
+                    placeholder="Search categories..." value="{{ $search }}" maxlength="100">
+
+                @error('search')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
+
+            </div>
+
+            <div class="col-auto">
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+                <a href="{{ route('categories.index') }}" class="btn btn-secondary">
+                    Clear
+                </a>
+
+            </div>
+
+        </div>
+
+    </form>
+    <select name="per_page" class="form-select" onchange="this.form.submit()">
+
+        @foreach ([10, 25, 50, 100] as $size)
+            <option value="{{ $size }}" @selected($perPage === $size)>
+                {{ $size }} records
+            </option>
+        @endforeach
+
+    </select>
+
     <div class="card shadow-sm">
 
         <div class="card-body">
@@ -77,6 +119,20 @@
 
             </div>
 
+        </div>
+
+    </div>
+    <div class="d-flex justify-content-between
+            align-items-center flex-wrap mt-3">
+
+        <div class="text-muted">
+            Showing {{ $categories->firstItem() ?? 0 }}
+            to {{ $categories->lastItem() ?? 0 }}
+            of {{ $categories->total() }} results
+        </div>
+
+        <div>
+            {{ $categories->links() }}
         </div>
 
     </div>
