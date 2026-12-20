@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
+use App\Models\Category;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
@@ -16,7 +16,7 @@ class CategoryController extends Controller
     {
         $validated = $request->validate([
             'search' => ['nullable', 'string', 'max:100'],
-            'per_page' => ['nullable', 'integer', 'in:10,25,50,100']
+            'per_page' => ['nullable', 'integer', 'in:10,25,50,100'],
         ]);
 
         $perPage = (int) ($validated['per_page'] ?? 10);
@@ -25,8 +25,8 @@ class CategoryController extends Controller
         $categories = Category::query()
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($query) use ($search) {
-                    $query->where('name', 'ilike', '%' . $search . '%')
-                        ->orWhere('description', 'ilike', '%' . $search . '%');
+                    $query->where('name', 'ilike', '%'.$search.'%')
+                        ->orWhere('description', 'ilike', '%'.$search.'%');
                 });
             })->orderBy('name')->paginate($perPage)->withQueryString();
 

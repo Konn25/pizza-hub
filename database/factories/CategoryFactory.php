@@ -5,7 +5,6 @@ namespace Database\Factories;
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-
 /**
  * @extends Factory<Category>
  */
@@ -21,7 +20,7 @@ class CategoryFactory extends Factory
 
         return [
             'name' => fake()->unique()->word(),
-            'description' => fake()->sentence(4)
+            'description' => fake()->sentence(4),
         ];
     }
 }

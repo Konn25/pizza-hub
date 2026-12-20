@@ -30,16 +30,15 @@ class UpdateCategoryRequest extends FormRequest
                 'min:3',
                 'max:100',
                 Rule::unique('categories', 'name')
-                    ->ignore($this->route('category'))
+                    ->ignore($this->route('category')),
             ],
             'description' => [
                 'nullable',
                 'string',
-                'max:500'
-            ]
+                'max:500',
+            ],
         ];
     }
-
 
     public function messages(): array
     {
@@ -48,7 +47,7 @@ class UpdateCategoryRequest extends FormRequest
             'name.min' => 'The category name must contain at least 3 characters.',
             'name.max' => 'The category name cannot exceed 100 characters.',
             'name.unique' => 'This category already exists.',
-            'description.max' => 'The description cannot exceed 500 characters.'
+            'description.max' => 'The description cannot exceed 500 characters.',
         ];
     }
 }
