@@ -56,10 +56,7 @@ class CategorySeeder extends Seeder
         ];
 
         foreach ($categories as $category) {
-            Category::firstOrCreate(
-                ['name' => $category['name']],
-                ['description' => $category['description']]
-            );
+            Category::firstOrCreate(['name' => $category['name']], ['description' => $category['description']]);
         }
     }
 }
