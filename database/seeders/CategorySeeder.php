@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Category;
+use Illuminate\Database\Seeder;
 
 class CategorySeeder extends Seeder
 {
@@ -15,44 +15,44 @@ class CategorySeeder extends Seeder
         $categories = [
             [
                 'name' => 'Dairy',
-                'description' => 'Cheese and dairy products'
+                'description' => 'Cheese and dairy products',
             ],
             [
                 'name' => 'Meat',
-                'description' => 'Meat products and toppings'
+                'description' => 'Meat products and toppings',
             ],
             [
                 'name' => 'Vegetables',
-                'description' => 'Fresh vegetables'
+                'description' => 'Fresh vegetables',
             ],
             [
                 'name' => 'Dry Goods',
-                'description' => 'Flour, yeast and spices'
+                'description' => 'Flour, yeast and spices',
             ],
             [
                 'name' => 'Sauces',
-                'description' => 'Tomato sauce and other sauces'
+                'description' => 'Tomato sauce and other sauces',
             ],
             [
                 'name' => 'Packaging',
-                'description' => 'Pizza boxes and packaging'
+                'description' => 'Pizza boxes and packaging',
             ],
             [
                 'name' => 'Beverages',
-                'description' => 'Soft drinks and beverages'
+                'description' => 'Soft drinks and beverages',
             ],
             [
                 'name' => 'Oils',
-                'description' => 'Cooking oils and fats'
+                'description' => 'Cooking oils and fats',
             ],
             [
                 'name' => 'Frozen Goods',
-                'description' => 'Frozen ingredients'
+                'description' => 'Frozen ingredients',
             ],
             [
                 'name' => 'Cleaning Supplies',
-                'description' => 'Cleaning and hygiene products'
-            ]
+                'description' => 'Cleaning and hygiene products',
+            ],
         ];
 
         foreach ($categories as $category) {
