@@ -26,6 +26,8 @@
                             <th>Name</th>
                             <th>Description</th>
                             <th>Created at</th>
+                            <th>Last modified</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -43,6 +45,16 @@
 
                                 <td>
                                     {{ $category->created_at?->format('Y-m-d H:i') }}
+                                </td>
+                                <td>{{ $category->updated_at?->diffForHumans() }}</td>
+                                <td>
+                                    <a href="{{ route('categories.show', $category) }}" class="btn btn-sm btn-info">
+                                        View
+                                    </a>
+
+                                    <a href="{{ route('categories.edit', $category) }}" class="btn btn-sm btn-warning">
+                                        Edit
+                                    </a>
                                 </td>
                             </tr>
 
