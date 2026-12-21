@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\Ingredient;
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Enums\IngredientUnit;
 
 /**
  * @extends Factory<Ingredient>
@@ -24,13 +25,7 @@ class IngredientFactory extends Factory
             'description' => fake()->sentence(),
             'quantity' => fake()->randomFloat(3, 0, 100),
             'min_quantity' => fake()->randomFloat(3, 1, 10),
-            'unit' => fake()->randomElement([
-                'kg',
-                'g',
-                'l',
-                'ml',
-                'pcs',
-            ]),
+            'unit' => fake()->randomElement(IngredientUnit::cases()),
             'purchase_price' => fake()->randomFloat(2, 100, 10000),
         ];
     }

@@ -24,6 +24,12 @@
                     Categories
                 </a>
             </div>
+            <div class="navbar-nav">
+                <a class="nav-link {{ request()->routeIs('ingredients.*') ? 'active' : '' }}"
+                    href="{{ route('ingredients.index') }}">
+                    Ingredients
+                </a>
+            </div>
 
         </div>
     </nav>
