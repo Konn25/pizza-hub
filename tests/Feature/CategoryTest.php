@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Category;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use App\Models\Ingredient;
 
 class CategoryTest extends TestCase
 {
@@ -235,5 +236,42 @@ class CategoryTest extends TestCase
                     && $categories->lastPage() === 2;
             }
         );
+    }
+
+    public function test_category_with_ingredients_cannot_be_deleted(): void
+    {
+        $category = Category::factory()
+            ->has(Ingredient::factory()->count(3))
+            ->create();
+
+        $this->delete(route('categories.destroy', $category))
+            ->assertRedirect(route('categories.index'))
+            ->assertSessionHas(
+                'error',
+                'Cannot delete a category containing ingredients.'
+            );
+
+        $this->assertDatabaseHas('categories', [
+            'id' => $category->id,
+        ]);
+
+        $this->assertDatabaseCount('ingredients', 3);
+    }
+
+    public function test_category_can_be_deleted_after_ingredients_are_removed(): void
+    {
+        $category = Category::factory()
+            ->has(Ingredient::factory()->count(3))
+            ->create();
+
+        $category->ingredients()->delete();
+
+        $this->delete(route('categories.destroy', $category))
+            ->assertRedirect(route('categories.index'))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseMissing('categories', [
+            'id' => $category->id,
+        ]);
     }
 }

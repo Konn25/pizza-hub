@@ -66,6 +66,7 @@
                         <tr>
                             <th>ID</th>
                             <th>Name</th>
+                            <th>Ingredients</th>
                             <th>Description</th>
                             <th>Created at</th>
                             <th>Last modified</th>
@@ -80,7 +81,11 @@
                                 <td>{{ $category->id }}</td>
 
                                 <td>{{ $category->name }}</td>
-
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        {{ $category->ingredients_count }}
+                                    </span>
+                                </td>
                                 <td>
                                     {{ $category->description ?? '-' }}
                                 </td>
