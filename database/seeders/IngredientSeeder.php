@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\Ingredient;
 use Illuminate\Database\Seeder;
+use App\Services\InventoryService;
+use Illuminate\Support\Facades\DB;
 
 class IngredientSeeder extends Seeder
 {
@@ -80,18 +82,28 @@ class IngredientSeeder extends Seeder
             ],
         ];
 
-        foreach ($ingredients as $ingredient) {
-            $category = Category::where('name', $ingredient['category'])->firstOrFail();
+        $service = app(InventoryService::class);
 
-            Ingredient::firstOrCreate(
-                ['category_id' => $category->id, 'name' => $ingredient['name']],
-                [
-                    'quantity' => $ingredient['quantity'],
-                    'min_quantity' => $ingredient['min_quantity'],
-                    'unit' => $ingredient['unit'],
-                    'purchase_price' => $ingredient['purchase_price'],
-                ]
-            );
+        foreach ($ingredients as $ingredient) {
+            DB::transaction(function () use ($ingredient, $service) {
+                $category = Category::where('name', $ingredient['category'])->firstOrFail();
+
+                $model = Ingredient::firstOrCreate(
+                    [
+                        'category_id' => $category->id,
+                        'name' => $ingredient['name'],
+                    ],
+                    [
+                        'min_quantity' => $ingredient['min_quantity'],
+                        'unit' => $ingredient['unit'],
+                        'purchase_price' => $ingredient['purchase_price'],
+                    ]
+                );
+
+                if ($model->wasRecentlyCreated && $ingredient['quantity'] > 0) {
+                    $service->stockIn($model->id, number_format($ingredient['quantity'], 3, '.', ''), 'Initial demo inventory');
+                }
+            });
         }
     }
 }

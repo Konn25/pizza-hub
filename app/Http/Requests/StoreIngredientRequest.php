@@ -46,13 +46,7 @@ class StoreIngredientRequest extends FormRequest
                 'max:500',
             ],
 
-            'quantity' => [
-                'required',
-                'numeric',
-                'min:0',
-                'max:999999999.999',
-                'decimal:0,3',
-            ],
+            'quantity' => ['missing'],
 
             'min_quantity' => [
                 'required',
