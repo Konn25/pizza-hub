@@ -51,7 +51,7 @@ class InventoryService
             );
         }
 
-        $amount = BigDecimal::of($quantity)->toScale(3, RoundingMode::UNNECESSARY);
+        $amount = BigDecimal::of($quantity)->toScale(3, RoundingMode::Unnecessary);
 
         if ($amount->isLessThanOrEqualTo('0')) {
             throw new InvalidArgumentException(
