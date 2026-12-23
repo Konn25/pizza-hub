@@ -10,12 +10,13 @@ use App\Enums\StockStatus;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Ingredient extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['category_id', 'name', 'description', 'quantity', 'min_quantity', 'unit', 'purchase_price',];
+    protected $fillable = ['category_id', 'name', 'description', 'min_quantity', 'unit', 'purchase_price',];
 
     protected function casts(): array
     {
@@ -43,6 +44,11 @@ class Ingredient extends Model
                 default => StockStatus::IN_STOCK,
             }
         );
+    }
+
+    public function movements(): HasMany
+    {
+        return $this->hasMany(InventoryMovement::class);
     }
 
 

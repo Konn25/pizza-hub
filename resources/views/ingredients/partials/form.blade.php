@@ -48,9 +48,26 @@
             Quantity
         </label>
 
-        <input type="number" name="quantity" id="quantity" min="0" step="0.001" max="999999999.999"
-            value="{{ old('quantity', $ingredient->quantity ?? 0) }}"
-            class="form-control @error('quantity') is-invalid @enderror" required>
+        @if ($ingredient)
+            <div class="mb-3">
+                <label class="form-label">
+                    Current stock
+                </label>
+
+                <input type="text" class="form-control"
+                    value="{{ $ingredient->quantity }} {{ $ingredient->unit->value }}" readonly>
+
+                <div class="form-text">
+                    Stock can only be modified through
+                    inventory movements.
+                </div>
+            </div>
+        @else
+            <div class="alert alert-info">
+                New ingredients start with zero stock.
+                Use Stock IN to add inventory.
+            </div>
+        @endif
 
         @error('quantity')
             <div class="invalid-feedback">{{ $message }}</div>

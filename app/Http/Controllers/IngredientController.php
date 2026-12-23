@@ -12,6 +12,9 @@ use Illuminate\View\View;
 use App\Enums\StockStatus;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use Illuminate\Database\QueryException;
 
 class IngredientController extends Controller
 {
@@ -112,7 +115,9 @@ class IngredientController extends Controller
     {
         $ingredient->load('category');
 
-        return view('ingredients.show', compact('ingredient'));
+        $recentMovements = $ingredient->movements()->latest('id')->limit(5)->get();
+
+        return view('ingredients.show', compact('ingredient', 'recentMovements'));
     }
 
     /**
@@ -131,7 +136,16 @@ class IngredientController extends Controller
      */
     public function update(UpdateIngredientRequest $request, Ingredient $ingredient): RedirectResponse
     {
-        $ingredient->update($request->validated());
+        DB::transaction(function () use ($request, $ingredient) {
+            $lockedIngredient = Ingredient::query()->lockForUpdate()->findOrFail($ingredient->id);
+
+            $validated = $request->validated();
+
+            if ($validated['unit'] !== $lockedIngredient->unit->value && ($lockedIngredient->quantity != 0 || $lockedIngredient->movements()->exists())) {
+                throw ValidationException::withMessages(['unit' => 'The unit cannot be changed after stock movements.',]);
+            }
+            $lockedIngredient->update($validated);
+        });
 
         return redirect()->route('ingredients.index')->with('success', 'Ingredient updated successfully!');
     }
@@ -141,9 +155,30 @@ class IngredientController extends Controller
      */
     public function destroy(Ingredient $ingredient): RedirectResponse
     {
-        $ingredient->delete();
+        try {
+            $deleted = DB::transaction(function () use ($ingredient) {
+                $lockedIngredient = Ingredient::query()->lockForUpdate()->findOrFail($ingredient->id);
 
-        return redirect()->route('ingredients.index')
-            ->with('success', 'Ingredient deleted successfully!');
+                if ($lockedIngredient->quantity != 0 || $lockedIngredient->movements()->exists()) {
+                    return false;
+                }
+
+                $lockedIngredient->delete();
+
+                return true;
+            });
+        } catch (QueryException $exception) {
+            if (($exception->errorInfo[0] ?? null) !== '23503') {
+                throw $exception;
+            }
+
+            $deleted = false;
+        }
+
+        if (! $deleted) {
+            return redirect()->route('ingredients.index')->with('error', 'Cannot delete an ingredient with stock or movement history.');
+        }
+
+        return redirect()->route('ingredients.index')->with('success', 'Ingredient deleted successfully!');
     }
 }

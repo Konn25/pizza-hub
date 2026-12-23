@@ -23,7 +23,7 @@ class IngredientFactory extends Factory
             'category_id' => Category::factory(),
             'name' => fake()->unique()->words(3, true),
             'description' => fake()->sentence(),
-            'quantity' => fake()->randomFloat(3, 0, 100),
+            'quantity' => '0.000',
             'min_quantity' => fake()->randomFloat(3, 1, 10),
             'unit' => fake()->randomElement(IngredientUnit::cases()),
             'purchase_price' => fake()->randomFloat(2, 100, 10000),
