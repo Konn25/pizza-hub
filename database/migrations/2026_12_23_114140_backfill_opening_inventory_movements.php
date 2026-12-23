@@ -41,9 +41,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
-        DB::table('inventory_movements')
-            ->where('type', 'OPENING')
-            ->delete();
+        DB::table('inventory_movements')->where('type', 'OPENING')->delete();
     }
 };

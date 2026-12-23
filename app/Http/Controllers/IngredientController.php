@@ -115,7 +115,9 @@ class IngredientController extends Controller
     {
         $ingredient->load('category');
 
-        return view('ingredients.show', compact('ingredient'));
+        $recentMovements = $ingredient->movements()->latest('id')->limit(5)->get();
+
+        return view('ingredients.show', compact('ingredient', 'recentMovements'));
     }
 
     /**

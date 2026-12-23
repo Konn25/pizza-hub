@@ -18,7 +18,6 @@ class IngredientTest extends TestCase
             'category_id' => Category::factory()->create()->id,
             'name' => 'Mozzarella',
             'description' => 'Pizza cheese',
-            'quantity' => '25.500',
             'min_quantity' => '5.000',
             'unit' => 'kg',
             'purchase_price' => '2490.00',
@@ -80,7 +79,7 @@ class IngredientTest extends TestCase
 
             'negative minimum' => [
                 'min_quantity',
-                '-1',
+                '-10',
             ],
 
             'negative price' => [
@@ -195,12 +194,18 @@ class IngredientTest extends TestCase
 
     public function test_ingredient_can_be_updated(): void
     {
-        $ingredient = Ingredient::factory()->create();
+        $ingredient = Ingredient::factory()->create([
+            'quantity' => '25.000',
+            'unit' => 'kg',
+        ]);
 
         $payload = $this->validPayload([
             'category_id' => $ingredient->category_id,
             'name' => 'Updated Ingredient',
-            'quantity' => '50.000',
+            'description' => 'Updated description',
+            'min_quantity' => '10.000',
+            'unit' => $ingredient->unit->value,
+            'purchase_price' => '2990.00',
         ]);
 
         $this->put(
@@ -213,7 +218,10 @@ class IngredientTest extends TestCase
         $this->assertDatabaseHas('ingredients', [
             'id' => $ingredient->id,
             'name' => 'Updated Ingredient',
-            'quantity' => '50.000',
+            'description' => 'Updated description',
+            'min_quantity' => '10.000',
+            'purchase_price' => '2990.00',
+            'quantity' => '25.000',
         ]);
     }
 
@@ -239,9 +247,33 @@ class IngredientTest extends TestCase
         ]);
     }
 
+    public function test_quantity_cannot_be_updated_directly(): void
+    {
+        $ingredient = Ingredient::factory()->create([
+            'quantity' => '10.000',
+        ]);
+
+        $payload = $this->validPayload([
+            'category_id' => $ingredient->category_id,
+            'name' => $ingredient->name,
+            'unit' => $ingredient->unit->value,
+            'quantity' => '50.000',
+        ]);
+
+        $this->put(
+            route('ingredients.update', $ingredient),
+            $payload
+        )->assertSessionHasErrors('quantity');
+
+        $this->assertSame(
+            '10.000',
+            $ingredient->fresh()->quantity
+        );
+    }
+
     public function test_ingredient_can_be_deleted(): void
     {
-        $ingredient = Ingredient::factory()->create();
+        $ingredient = Ingredient::factory()->outOfStock()->create();
 
         $this->delete(route('ingredients.destroy', $ingredient))
             ->assertRedirect(route('ingredients.index'))

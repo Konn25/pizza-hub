@@ -30,6 +30,12 @@
                     Ingredients
                 </a>
             </div>
+            <div class="navbar-nav">
+                <a class="nav-link {{ request()->routeIs('inventory-movements.*') ? 'active' : '' }}"
+                    href="{{ route('inventory-movements.index') }}">
+                    Movements
+                </a>
+            </div>
 
         </div>
     </nav>
@@ -65,7 +71,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+    @stack('scripts')
 </body>
 
 </html>
